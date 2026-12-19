@@ -1,4 +1,4 @@
-# Registro de Decisões — CaixaClaro
+# Registro de Decisões — ContaCerta
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 
@@ -29,7 +29,7 @@ sobrevive ao app se um dia ele for abandonado.
 *Estado:* vigente.
 
 **D03 · 21/11/2026 · Aplicativo local e monousuário, sem login**
-O CaixaClaro roda só na máquina do dono, serve um usuário e não tem tela
+O ContaCerta roda só na máquina do dono, serve um usuário e não tem tela
 de cadastro nem senha.
 *Por quê:* escopo intencional — não há segundo usuário nem acesso remoto
 no horizonte; login seria complexidade e superfície de risco protegendo

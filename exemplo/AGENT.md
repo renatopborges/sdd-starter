@@ -1,9 +1,9 @@
-# CaixaClaro — Guia Único para Agentes de IA (`AGENT.md`)
+# ContaCerta — Guia Único para Agentes de IA (`AGENT.md`)
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 
 > **Fonte única da verdade** para qualquer agente de IA (Claude Code,
-> Antigravity, Gemini ou outro) que trabalhe no **CaixaClaro**. Os arquivos
+> Antigravity, Gemini ou outro) que trabalhe no **ContaCerta**. Os arquivos
 > `CLAUDE.md` e `GEMINI.md` apontam para cá.
 >
 > **Ordem obrigatória de leitura antes de qualquer mudança:**

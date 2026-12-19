@@ -1,4 +1,4 @@
-# Constituição — CaixaClaro
+# Constituição — ContaCerta
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 

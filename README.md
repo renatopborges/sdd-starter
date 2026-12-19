@@ -53,7 +53,7 @@ O kit tem três camadas:
 | `SPEC.md` | A especificação viva: objetivo, regras, formato, pontos abertos, estado atual. |
 | `DECISIONS.md` | Registro ADR enxuto: data, decisão, por quê, estado. |
 | `BACKLOG.md` | Pendências conhecidas, cada uma com origem e critério de pronto. |
-| `exemplo/` | O conjunto preenchido de um projeto fictício (CaixaClaro), só para mostrar a forma. |
+| `exemplo/` | O conjunto preenchido de um projeto fictício (ContaCerta), só para mostrar a forma. |
 
 ## Genealogia
 

@@ -1,4 +1,4 @@
-# Backlog — CaixaClaro
+# Backlog — ContaCerta
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 

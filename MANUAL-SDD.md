@@ -178,14 +178,14 @@ O fluxo completo do SDD é composto por **7 passos (0 a 6)** com portões de val
 
 1. **Passo 0 — Estabeleça a Constituição:** Crie o `specs/constitution.md` com as diretrizes arquiteturais, de segurança, testes e qualidade da equipe.
 2. **Passo 0.5 — Crie a Camada do Agente:** Crie o `AGENT.md` na raiz (resumo do projeto, governança, pontos sensíveis e a ordem obrigatória de leitura) e os arquivos-ponteiro das ferramentas de agente em uso (`CLAUDE.md`, `GEMINI.md`…), todos apontando para ele (ver 4.6).
-2. **Passo 1 — Escreva a Especificação (v1.0):** Redija o `specs/spec.md` focado apenas no problema, regras de negócio, casos de borda e fora de escopo.
-3. **Passo 2 — Execute a Clarificação (v2.0):** Peça ao agente de IA para ler a `spec.md` e apontar ambiguidades, lacunas ou contradições por meio de perguntas objetivas. Incorpore suas respostas de volta na `spec.md`.
+3. **Passo 1 — Escreva a Especificação (v1.0):** Redija o `specs/spec.md` focado apenas no problema, regras de negócio, casos de borda e fora de escopo.
+4. **Passo 2 — Execute a Clarificação (v2.0):** Peça ao agente de IA para ler a `spec.md` e apontar ambiguidades, lacunas ou contradições por meio de perguntas objetivas. Incorpore suas respostas de volta na `spec.md`.
    * 🛑 **Portão Humano 1:** Revise e aprove a `spec.md` final.
-4. **Passo 3 — Gere o Plano Técnico:** Solicite à IA a criação do `specs/plan.md` baseado na `spec.md` e restrito pela `constitution.md`. Valide arquitetura, contratos e modelo de dados.
-5. **Passo 4 — Quebre em Tarefas:** Gere o `specs/tasks.md` com tarefas atômicas, ordenadas e com critérios de conclusão claros.
-6. **Passo 5 — Rode a Análise de Consistência:** Peça à IA uma auditoria cruzada entre Constituição, Spec, Plano e Tarefas para eliminar requisitos órfãos ou escopo inventado.
+5. **Passo 3 — Gere o Plano Técnico:** Solicite à IA a criação do `specs/plan.md` baseado na `spec.md` e restrito pela `constitution.md`. Valide arquitetura, contratos e modelo de dados.
+6. **Passo 4 — Quebre em Tarefas:** Gere o `specs/tasks.md` com tarefas atômicas, ordenadas e com critérios de conclusão claros.
+7. **Passo 5 — Rode a Análise de Consistência:** Peça à IA uma auditoria cruzada entre Constituição, Spec, Plano e Tarefas para eliminar requisitos órfãos ou escopo inventado.
    * 🛑 **Portão Humano 2:** Revise o relatório e aprove o início da codificação.
-7. **Passo 6 — Implementação Incremental:** Instrua o agente a executar **uma tarefa por vez** (`T01`, depois `T02`...), validando compilação e testes a cada passo e gerando um commit rastreável por tarefa.
+8. **Passo 6 — Implementação Incremental:** Instrua o agente a executar **uma tarefa por vez** (`T01`, depois `T02`...), validando compilação e testes a cada passo e gerando um commit rastreável por tarefa.
    * 🛑 **Portão Humano 3:** Revise o código gerado e os testes antes de avançar.
 
 ### Regras de Ouro para Sustentação (Pós-Entrega)

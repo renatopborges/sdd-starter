@@ -29,7 +29,7 @@
 - **Como testar:** `python testes.py` — cobre o motor de regras de
   classificação e a consolidação mensal usando uma massa de extratos
   fictícios, sem tocar nos dados reais.
-- **Onde mora:** repositório privado `exemplo/caixaclaro`; o dono trabalha
+- **Onde mora:** repositório privado `exemplo/contacerta`; o dono trabalha
   num clone local e valida no notebook, que é onde ele fecha o mês.
 - **Ciclo de trabalho:** agente altera e testa → publica → dono dá Pull,
   roda e confere a consolidação → devolve prints e impressões.

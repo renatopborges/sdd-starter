@@ -39,7 +39,10 @@ O kit tem três camadas:
 5. **`DECISIONS.md` e `BACKLOG.md` nascem quase vazios** e crescem com o
    projeto: decisão estrutural tomada entra no registro com o porquê;
    pendência conhecida entra no backlog com origem e critério de pronto.
-6. Apague a pasta `exemplo/` quando o projeto ganhar os próprios documentos
+6. **Revise o `.gitignore` e a `LICENSE`.** O `.gitignore` já bloqueia chaves e
+   pastas de dados; ajuste ao seu projeto. A licença MIT vale para este kit: o
+   código do seu projeto pode ter outra, ou nenhuma.
+7. Apague a pasta `exemplo/` quando o projeto ganhar os próprios documentos
    (ou deixe — ela não atrapalha nada além de ocupar a raiz).
 
 ## Arquivos
@@ -50,17 +53,28 @@ O kit tem três camadas:
 | `AGENT.md` | Guia único para qualquer agente de IA que trabalhe no projeto. |
 | `CLAUDE.md` / `GEMINI.md` | Ponteiros finos: mandam ler o `AGENT.md` antes de qualquer coisa. Um por ferramenta de agente em uso. |
 | `CONSTITUTION.md` | As leis inegociáveis do projeto. Muda raramente, e só por decisão expressa. |
-| `SPEC.md` | A especificação viva: objetivo, regras, formato, pontos abertos, estado atual. |
+| `SPEC.md` | A especificação viva: objetivo, regras, casos de borda, critérios de aceite, formato, pontos abertos, estado atual. |
 | `DECISIONS.md` | Registro ADR enxuto: data, decisão, por quê, estado. |
 | `BACKLOG.md` | Pendências conhecidas, cada uma com origem e critério de pronto. |
-| `exemplo/` | O conjunto preenchido de um projeto fictício (ContaCerta), só para mostrar a forma. |
+| `.gitignore` | O que nunca vai para o Git: chaves, configuração local e dados reais. |
+| `LICENSE` | Licença MIT deste kit. |
+| `exemplo/` | Os documentos preenchidos de um projeto fictício (ContaCerta), só para mostrar a forma. |
+
+Plano, tarefas e análise (`specs/<funcionalidade>/`) são opcionais, só para
+funcionalidades grandes: o manual explica quando criar, na seção 4.
 
 ## Genealogia
 
-O manual nasceu de um curso sobre SDD no Canal Balta no YouTube: o curso foi
+O manual nasceu de um curso sobre SDD no Canal Balta no YouTube
+([vídeo de abertura](https://www.youtube.com/watch?v=z6Dg0UhcOvo)): o curso foi
 transcrito pelo **Sonato** (ferramenta pessoal de transcrição), o texto bruto foi
 estruturado pelo **Gemini** num manual de início de projetos, e a prática de três
 projetos reais — **Sonato**, **NatoDash** e **Plataforma NatoLearn** — acrescentou
 a camada que faltava: o `AGENT.md` como entrada única para qualquer agente, com
 arquivos-ponteiro por ferramenta. Este kit é essa experiência destilada em molde:
 molde de *processo*, que é onde molde ajuda em vez de limitar.
+
+## Licença
+
+[MIT](LICENSE): use, adapte e distribua à vontade, mantendo o aviso de autoria.
+O curso citado acima pertence aos seus autores e não faz parte deste repositório.

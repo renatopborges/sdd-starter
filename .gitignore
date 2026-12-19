@@ -1,0 +1,31 @@
+# O que NUNCA vai para o Git.
+# Proteção do princípio "segredo não se transcreve nem se versiona" da CONSTITUTION.md.
+# Adapte ao seu projeto e, mesmo assim, confira a lista de arquivos antes de cada commit.
+
+# Chaves, senhas e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.json
+*.local.json
+
+# Dados reais (tire daqui só o que for seguro publicar)
+/dados/
+/data/
+
+# Dependências e arquivos gerados
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+
+# Sistema e editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/

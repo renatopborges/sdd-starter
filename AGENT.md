@@ -11,7 +11,9 @@
 > 3. `SPEC.md` (especificação viva e completa; comece pelo histórico de versões)
 > 4. `DECISIONS.md` (decisões já tomadas e escolhas já descartadas)
 > 5. `BACKLOG.md` (pendências conhecidas, com critério de pronto)
-> 6. [README TÉCNICO / OUTRO DOCUMENTO, SE HOUVER]
+> 6. `specs/<funcionalidade>/` (plano e tarefas), se a funcionalidade em curso
+>    tiver pasta própria
+> 7. [README TÉCNICO / OUTRO DOCUMENTO, SE HOUVER]
 
 <!-- COMO PREENCHER: este arquivo é esqueleto. Substitua os [PLACEHOLDERS],
      apague os comentários de orientação e mantenha o tom: denso, direto,

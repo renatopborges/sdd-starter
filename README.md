@@ -57,7 +57,7 @@ O kit tem três camadas:
 
 ## Genealogia
 
-O manual nasceu de uma aula de ~40 minutos no YouTube sobre SDD: a aula foi
+O manual nasceu de um curso sobre SDD no Canal Balta no YouTube: o curso foi
 transcrita pelo **Sonato** (ferramenta pessoal de transcrição), o texto bruto foi
 estruturado pelo **Gemini** num manual de início de projetos, e a prática de três
 projetos reais — **Sonato**, **NatoDash** e **Plataforma NatoLearn** — acrescentou

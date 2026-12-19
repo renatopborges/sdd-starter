@@ -1,4 +1,4 @@
-# Backlog — DiárioFit
+# Backlog — CaixaClaro
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 
@@ -7,27 +7,31 @@ quando o critério é verificável como cumprido — não quando "parece pronto"
 
 ---
 
-**B01 · Gráfico de evolução por exercício**
-Hoje a evolução é uma lista de cargas por data; falta a curva visual por
-exercício, que é o que o dono realmente consulta antes de treinar.
-*Origem:* pedido dele de 28/11/2026, adiado até o registro estar redondo.
-*Pronto quando:* cada exercício tiver sua curva de carga máxima por sessão,
-desenhada só com os registros existentes (sem registro, "sem dados" —
-Constituição §3).
+**B01 · Importação de CSV de um segundo banco**
+Hoje só o extrato do banco principal entra; o da conta secundária é lançado
+à mão no fim do mês, o que fere o espírito da Constituição §1.
+*Origem:* relato dele no fechamento de novembro/2026 (meia hora de
+lançamento manual todo mês).
+*Pronto quando:* importar o CSV do segundo banco classificar os
+lançamentos pelas mesmas regras declaradas, sem duplicar os que já vieram
+pelo banco principal, e os testes cobrirem o novo leiaute com massa
+fictícia.
 
-**B02 · Exportação CSV dos treinos**
-O JSON é aberto, mas a planilha do dono é onde ele compara meses; falta
-exportar período em CSV.
-*Origem:* D01 — o arquivo aberto prometia portabilidade; o CSV é a segunda
-metade dela.
-*Pronto quando:* exportar um período gerar CSV que abre na planilha dele
-com datas, exercícios, séries e cargas conferindo com o JSON, linha a linha.
+**B02 · Relatório mensal por categoria**
+A consolidação existe na tela, mas não sai do app: falta o relatório do
+mês por categoria, para guardar junto dos documentos do mês.
+*Origem:* fechamento de novembro/2026 — ele montou o resumo numa planilha
+à parte, duplicando o que o app já calculava.
+*Pronto quando:* um clique gerar o relatório do mês fechado em formato
+aberto, com totais por categoria conferindo com a consolidação da tela,
+centavo a centavo, usando só lançamentos do período.
 
-**B03 · Lembrete de treino esquecido**
-Se um dia de treino típico passa sem registro, o app não avisa — e o dono
-só percebe no fim da semana.
-*Origem:* relato dele de 05/12/2026 (semana inteira sem perceber a falta de
-dois registros).
-*Pronto quando:* [A CONFIRMAR o canal do aviso — depende da decisão sobre
-notificações na SPEC] e o aviso disparar só para dia típico sem registro,
-nunca para dia de descanso.
+**B03 · Detecção de despesas recorrentes**
+Assinaturas e mensalidades aparecem lançamento a lançamento; nada avisa
+que uma despesa nova virou recorrente — nem que uma conhecida sumiu.
+*Origem:* ele só percebeu uma assinatura duplicada três meses depois,
+conferindo o extrato na mão.
+*Pronto quando:* o fechamento do mês listar as despesas detectadas como
+recorrentes (mesma descrição e valor em pelo menos 3 meses seguidos),
+sinalizar recorrente esperada que não apareceu, e a detecção rodar só
+sobre os lançamentos — sem regra nova escondida fora do motor (D01).

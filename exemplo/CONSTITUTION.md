@@ -1,4 +1,4 @@
-# Constituição — DiárioFit
+# Constituição — CaixaClaro
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 
@@ -6,26 +6,31 @@ As leis deste projeto. Princípio que conflitar com esta constituição não se
 executa: questiona-se, decide-se, e só então se altera a constituição.
 A SPEC (`SPEC.md`) detalha; aqui mora o que não se negocia.
 
-**1. Os dados são do dono.**
-Todos os treinos vivem num único arquivo aberto e legível, exportável a
-qualquer momento. O app é uma janela sobre o arquivo — nunca o contrário.
+**1. Classificação só por regras explícitas.**
+Todo lançamento é classificado por uma regra declarada, que qualquer pessoa
+consegue ler e auditar. Nada de classificar "na mão", lançamento a
+lançamento: o que não casar com regra nenhuma aparece como **não
+classificado**, à vista, até ganhar regra própria.
 
-**2. Registrar é mais importante que analisar.**
-Nenhuma tela, gráfico ou recurso novo pode piorar o registro: lançar um
-treino completo leva no máximo 3 toques a partir da tela inicial.
+**2. Mês fechado não reabre em silêncio.**
+Fechar o mês é um ato: a partir dele, os lançamentos do período não mudam.
+Reabrir exige motivo registrado e fica no histórico do mês — correção
+silenciosa em mês fechado é o defeito mais grave deste projeto.
 
-**3. Número sem registro não existe.**
-Sem dado, a interface mostra "sem dados". Nada de estimativa, interpolação
-ou média inventada para a tela não ficar vazia.
+**3. Dado financeiro real não se versiona nem se publica.**
+Extratos e lançamentos reais vivem só na máquina do dono, fora do Git.
+Exemplos, testes e qualquer texto público usam exclusivamente valores
+fictícios, redondos e declarados como fictícios.
 
-**4. A spec é a fonte da verdade.**
+**4. A IA responde só pelo contexto.**
+Perguntas sobre o mês são respondidas apenas a partir dos lançamentos e
+das regras do próprio dono. Sem contexto suficiente, a IA se abstém —
+nunca completa com conhecimento genérico sobre finanças.
+
+**5. A spec é a fonte da verdade.**
 Toda mudança de comportamento atualiza a spec na mesma passada, com bump
 de versão e registro no histórico — spec defasada é defeito.
 
-**5. Segredo não se versiona.**
-Nenhuma credencial, token ou chave em arquivo do repositório — nem hoje,
-que não há nenhuma, nem quando houver integração externa.
-
-**6. Offline é o estado normal.**
-O app funciona inteiro sem rede. Qualquer recurso que dependa de internet
-precisa nascer como opcional e degradar sem quebrar o registro.
+**6. Os dados são do dono.**
+Lançamentos moram em formato aberto e legível (CSV/JSON), exportáveis a
+qualquer momento. O app é uma janela sobre os arquivos — nunca o contrário.

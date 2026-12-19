@@ -1,4 +1,4 @@
-# Registro de Decisões — DiárioFit
+# Registro de Decisões — CaixaClaro
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 
@@ -8,24 +8,31 @@ SPEC; aqui mora o índice do porquê.
 
 ---
 
-**D01 · 02/11/2026 · Dados num único arquivo JSON local, fora do Git**
-Os treinos moram em `dados/treinos.json`, na máquina do dono; o repositório
-guarda só o código.
-*Por quê:* um usuário e poucos milhares de registros não pedem banco; o
-arquivo aberto é backup, auditoria e portabilidade de uma vez. Fora do Git
-porque dado de uso não é histórico de código.
+**D01 · 02/11/2026 · Classificação por regras declaradas, não por aprendizado automático**
+Cada lançamento é classificado por regras explícitas do dono (ex.: "se a
+descrição contém o nome da quitanda, a categoria é Mercado"), aplicadas por
+um motor único. Aprendizado automático que "adivinha" a categoria ficou
+fora do escopo.
+*Por quê:* regra declarada é auditável — o dono lê a regra e entende por
+que cada lançamento caiu onde caiu; uma caixa-preta acertaria talvez mais,
+mas ele não conseguiria conferir nem corrigir o critério. Auditabilidade
+venceu conveniência.
 *Estado:* vigente.
 
-**D02 · 09/11/2026 · Python puro + vanilla, sem framework e sem build**
-Servidor com `http.server` e páginas em HTML/CSS/JS puros.
-*Por quê:* o app tem três telas; framework custaria instalação, build e
-atualização eterna para entregar o mesmo. Encaixe venceu moda.
+**D02 · 09/11/2026 · Lançamentos em formato aberto (CSV/JSON), sem banco proprietário**
+Os lançamentos importados são gravados em arquivos CSV/JSON locais, em
+`dados/`, fora do Git; nenhum banco de dados proprietário ou formato
+binário fechado.
+*Por quê:* o dono abre o arquivo numa planilha e confere com os próprios
+olhos; o formato aberto é backup, auditoria e portabilidade de uma vez, e
+sobrevive ao app se um dia ele for abandonado.
 *Estado:* vigente.
 
-**D03 · 21/11/2026 · Carga só em kg, com uma casa decimal**
-A exibição em libras foi removida; toda carga é registrada e mostrada em
-kg com uma casa.
-*Por quê:* a conversão arredondava na ida e na volta, e a evolução do
-exercício "andava" sem treino novo. Uma unidade só, sem conversão, sem
-fantasma.
+**D03 · 21/11/2026 · Aplicativo local e monousuário, sem login**
+O CaixaClaro roda só na máquina do dono, serve um usuário e não tem tela
+de cadastro nem senha.
+*Por quê:* escopo intencional — não há segundo usuário nem acesso remoto
+no horizonte; login seria complexidade e superfície de risco protegendo
+ninguém. Se um dia houver acesso externo, a decisão volta à mesa antes de
+qualquer código.
 *Estado:* vigente.

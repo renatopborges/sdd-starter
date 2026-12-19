@@ -1,7 +1,7 @@
 # sdd-starter — Kit de início de projeto com SDD + camada do agente
 
 Um kit para começar projetos de software com **Spec-Driven Development (SDD)** e
-trabalho assistido por agentes de IA, sem depender da memória de ninguém: o método
+trabalho assistido por agentes de IA, sem depender da memória: o método
 mora em arquivos, versionados junto do projeto.
 
 ## O que é

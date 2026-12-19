@@ -58,7 +58,7 @@ O kit tem três camadas:
 ## Genealogia
 
 O manual nasceu de um curso sobre SDD no Canal Balta no YouTube: o curso foi
-transcrita pelo **Sonato** (ferramenta pessoal de transcrição), o texto bruto foi
+transcrito pelo **Sonato** (ferramenta pessoal de transcrição), o texto bruto foi
 estruturado pelo **Gemini** num manual de início de projetos, e a prática de três
 projetos reais — **Sonato**, **NatoDash** e **Plataforma NatoLearn** — acrescentou
 a camada que faltava: o `AGENT.md` como entrada única para qualquer agente, com

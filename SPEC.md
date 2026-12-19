@@ -15,7 +15,8 @@
 <!-- COMO USAR ESTE ESQUELETO: ele replica a estrutura que funcionou em
      projetos reais. Mantenha as seções que servem, remova as que não servem
      e registre a remoção no histórico. O que não pode faltar: histórico de
-     versões, regras numeradas e pontos abertos explícitos. -->
+     versões, regras numeradas, critérios de aceite e pontos abertos
+     explícitos. -->
 
 ---
 
@@ -75,7 +76,28 @@ bem-vindo.]
 
 ---
 
-## 4. Formato e dados
+## 4. Casos de borda e exceções
+
+<!-- O que acontece quando algo foge do caminho feliz: dado faltando, repetido,
+     inválido, serviço fora do ar. Caso não escrito aqui é caso que o agente
+     vai decidir sozinho, em silêncio. -->
+
+- **CB-01 — [SITUAÇÃO].** [O que o sistema faz. EXEMPLO DE REDAÇÃO: "Arquivo
+  importado duas vezes: nenhum registro é duplicado, e a tela informa quantos
+  foram ignorados."]
+
+---
+
+## 5. Critérios de aceite
+
+<!-- Como o humano confere que ficou pronto, no uso real. Cada critério aponta
+     para a regra ou o caso de borda que ele verifica. -->
+
+- **CA-01 (RN-01).** [Dado TAL SITUAÇÃO, quando FAÇO ISTO, então VEJO AQUILO.]
+
+---
+
+## 6. Formato e dados
 
 [FORMATOS DE TROCA, SCHEMAS, CONVENÇÕES DE ARQUIVO — o contrato que outras
 partes (ou outros agentes) consomem. Mudança aqui costuma ser decisão:
@@ -83,7 +105,7 @@ registre em `DECISIONS.md`.]
 
 ---
 
-## 5. Pontos abertos — [A CONFIRMAR]
+## 7. Pontos abertos — [A CONFIRMAR]
 
 <!-- Toda ambiguidade viva mora aqui, numerada, até ser decidida. Ponto
      decidido sai da lista e a resolução entra no histórico de versões. -->
@@ -92,7 +114,7 @@ registre em `DECISIONS.md`.]
 
 ---
 
-## 6. Estado atual e pendências
+## 8. Estado atual e pendências
 
 [O RETRATO DO DIA, REESCRITO A CADA ENTREGA RELEVANTE: o que está pronto, o
 que está pela metade, o que aguarda decisão e o que o humano precisa fazer.

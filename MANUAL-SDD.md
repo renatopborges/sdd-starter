@@ -1,0 +1,326 @@
+# 📘 Manual de Implementação: Spec-Driven Development (SDD)
+
+> **Guia prático e estratégico para iniciar projetos de software orientados a especificação com agentes de Inteligência Artificial.**
+>
+> **Versão 2 (19/12/2026):** inclui a **camada `AGENT.md`** (seção 4.6) — o arquivo de entrada único para qualquer agente de IA, com arquivos-ponteiro por ferramenta. Acréscimo a partir da prática real dos projetos Sonato, NatoDash e Plataforma NatoLearn.
+
+---
+
+## 1. Visão Executiva: O que é SDD?
+
+O **Spec-Driven Development (SDD)** — ou *Desenvolvimento Orientado a Especificação* — é um paradigma de engenharia de software no qual **a especificação deixa de ser uma documentação passiva e passa a ser a Fonte Única de Verdade (*Source of Truth*) do sistema**.
+
+No modelo tradicional de desenvolvimento, o código era o artefato durável e a documentação era descartável (e frequentemente desatualizada). Com o avanço dos agentes de IA, o SDD inverte essa lógica:
+
+| Dimensão | Modelo Tradicional | Spec-Driven Development (SDD) |
+| :--- | :--- | :--- |
+| **Fonte de Verdade** | O código-fonte em produção | A especificação versionada no repositório |
+| **Artefato Durável** | Código | Especificação (`specs/`) |
+| **Artefato Regenerável** | Documentação | Código-fonte (`src/`) |
+| **Resolução de Conflitos** | Ajusta-se a documentação (ou ignora-se) | **A especificação sempre prevalece** |
+| **Refatoração / Evolução** | Reescrita manual de código | Atualização da spec + regeneração controlada |
+
+> **Princípio Fundamental:** No SDD, o código é sempre gerado *a partir* da especificação — nunca o contrário. Toda mudança de comportamento ou nova funcionalidade começa na especificação.
+
+### SDD não é Waterfall (Cascata)
+Ao contrário do modelo em cascata tradicional — que exigia especificar o sistema inteiro meses antes da primeira linha de código —, o SDD opera em **ciclos curtos, iterativos e por funcionalidade**. A especificação é enxuta, vive no Git (com branches e Pull Requests) e tem baixo custo de alteração. Se alterar uma spec exige modificar dezenas de regras, é sinal de que a funcionalidade está grande demais e precisa ser fatiada.
+
+---
+
+## 2. Por que o SDD é Essencial na Era dos Agentes de IA?
+
+A engenharia de software passou por três ondas rápidas com IA:
+1. **Autocomplete (2021–2023):** IA sugerindo linhas e trechos de código.
+2. **Chats e Agentes de Arquivo (2024–2025):** IA gerando arquivos completos.
+3. **Agentes Autônomos (2025+):** IA estruturando e escrevendo projetos inteiros.
+
+**O gargalo mudou de lugar.** Escrever código deixou de ser o fator limitante. Hoje, os maiores riscos de negócio e engenharia são:
+* **Decisões implícitas:** A IA gera código rápido demais, embutindo escolhas técnicas e de negócio não validadas.
+* **Crise de revisão:** Revisar centenas de arquivos gerados sem contexto claro é inviável e propenso a falhas silenciosas.
+* **Comportamento estocástico:** Pedir a mesma coisa à IA 30 vezes pode gerar 30 implementações distintas — o que inviabiliza times trabalhando em paralelo sem uma base formal.
+
+### Vibe Coding vs. SDD: Quando usar cada um?
+
+O *Vibe Coding* (ciclo informal de *prompt $\rightarrow$ gerar $\rightarrow$ testar $\rightarrow$ novo prompt*) tem seu valor, mas não substitui engenharia em sistemas críticos.
+
+| Critério | Vibe Coding | Spec-Driven Development (SDD) |
+| :--- | :--- | :--- |
+| **Onde vive o contexto** | Na janela do chat (se perde ao reiniciar) | Versionado no repositório Git |
+| **Fluxo de trabalho** | Gerar primeiro, entender depois | Entender primeiro, gerar depois |
+| **Revisão humana** | Opcional ou baseada apenas em teste visual | Obrigatória em portões de revisão (*Revision Gates*) |
+| **Rastreabilidade** | Nenhuma | Completa: Requisito $\rightarrow$ Tarefa $\rightarrow$ Commit |
+| **Custo inicial** | Quase zero | Médio/Alto (exige disciplina de escrita) |
+| **Custo de manutenção** | Cresce exponencialmente com o tempo | Estável e previsível no longo prazo |
+| **Indicação de uso** | Protótipos, PoCs, scripts pontuais, landing pages, projetos descartáveis | Sistemas de longo prazo, times multidisciplinares, regras de negócio complexas, ambientes com auditoria e compliance |
+
+---
+
+## 3. Os Quatro Pilares do SDD
+
+Para que o método funcione sem perder o controle de negócio ou técnico, toda iniciativa SDD deve respeitar quatro princípios inegociáveis:
+
+1. **Intenção antes de Implementação (*O quê* e *Por quê* antes do *Como*)**
+   * Separe claramente o problema de negócio das escolhas tecnológicas.
+   * *Erro comum:* Citar frameworks, bancos de dados ou bibliotecas dentro da especificação de negócio.
+2. **Especificação Executável e Verificável**
+   * A spec não existe apenas para leitura; ela alimenta a geração de código e testes.
+   * **Regra de Ouro:** Se ninguém consegue derivar um teste objetivo de um requisito, ele não é um requisito válido.
+   * *Exemplo ruim:* "O sistema deve ser rápido."
+   * *Exemplo bom:* "A listagem deve responder em até 300 ms sob carga de 10.000 registros."
+3. **Contexto Explícito**
+   * Elimina o "conhecimento tribal" (regras que vivem apenas na cabeça de um colaborador ou perdidas em conversas de Slack, Teams e WhatsApp). Tudo o que impacta o sistema deve estar escrito nos artefatos do repositório.
+4. **Portões de Revisão (*Revision Gates*)**
+   * O humano atua como arquiteto, decisor e auditor entre cada fase.
+   * *Erro comum:* Aprovar sugestões da IA sem ler (*allow, allow, allow*), transformando o SDD em um *vibe coding* disfarçado.
+
+---
+
+## 4. Documentos Essenciais e suas Finalidades
+
+Uma estrutura sólida de SDD organiza o projeto em duas pastas principais: `/specs` (onde vive a inteligência e governança do projeto) e `/src` (onde o código é gerado pelos agentes).
+
+```text
+meu-projeto/
+├── AGENT.md                   # Camada do agente: fonte única p/ qualquer IA (ver 4.6)
+├── CLAUDE.md                  # Ponteiro fino -> AGENT.md (um por ferramenta de agente)
+├── GEMINI.md                  # Ponteiro fino -> AGENT.md
+├── specs/
+│   ├── constitution.md        # Passo 0: Leis e guard-rails globais do projeto
+│   ├── spec.md                # Passos 1 e 2: O quê e Por quê (Negócio)
+│   ├── plan.md                # Passo 3: O Como (Arquitetura e Tecnologia)
+│   ├── tasks.md               # Passo 4: Plano de execução ordenado e rastreável
+│   └── analysis-report.md     # Passo 5: Auditoria de consistência pré-código
+└── src/                       # Passo 6: Código-fonte e testes gerados pela IA
+```
+
+### 4.1. `constitution.md` — A Constituição (Guard-rails Globais)
+* **Viés:** Técnico e Governança Corporativa.
+* **Quando é criado:** Uma única vez no início do projeto (atualizado apenas em mudanças estruturais).
+* **Finalidade:** Definir as leis inegociáveis que o agente de IA **não pode violar** em nenhuma hipótese. Mais importante do que dizer *o que fazer* é deixar explícito *o que não fazer*.
+* **O que deve conter:** Padrões de arquitetura e camadas, política e cobertura mínima de testes, requisitos de segurança (ex.: JWT, policies/claims), tratamento de dados (ex.: datas sempre em UTC), convenções de nomenclatura, padrão de commits/GitFlow e estrutura de pastas.
+
+### 4.2. `spec.md` — A Especificação Funcional
+* **Viés:** Negócio e Produto (zero tecnologia).
+* **Quando é criado:** A cada nova funcionalidade ou mudança de requisito.
+* **Finalidade:** Descrever com precisão o problema, o valor de negócio, o comportamento esperado e os limites da entrega.
+* **O que deve conter:** Problema e objetivo, personas/usuários, histórias de usuário, Requisitos Funcionais identificados por ID (`RF01`, `RF02`...), regras de negócio (`RN01`...), casos de borda/exceções, **o que está fora de escopo** (crucial para impedir a IA de "inventar" features) e critérios de aceite objetivos (`CA01`...).
+
+### 4.3. `plan.md` — O Plano Técnico
+* **Viés:** Engenharia e Arquitetura.
+* **Quando é criado:** Após a aprovação humana da `spec.md` clarificada.
+* **Finalidade:** Traduzir os requisitos de negócio em decisões técnicas, sempre subordinadas à `constitution.md` (em caso de conflito, a constituição prevalece).
+* **O que deve conter:** Stack tecnológica, arquitetura da solução, modelo de dados, contratos de API (payloads, status HTTP), justificativa das decisões técnicas e riscos mapeados.
+
+### 4.4. `tasks.md` — Lista de Tarefas Ordenadas
+* **Viés:** Gestão de Execução e Rastreabilidade.
+* **Quando é criado:** Após a aprovação do `plan.md`.
+* **Finalidade:** Quebrar o plano técnico em unidades de trabalho **pequenas, ordenadas e verificáveis**, evitando que a IA tente implementar tudo de uma vez e perca o controle.
+* **O que deve conter:** Tabela ou lista ordenada com ID (`T01`, `T02`...), descrição da tarefa, origem (qual `RF`, `RN` ou item da Constituição ela atende), dependências explícitas e Critério de Conclusão (*Definition of Done*). Pode ser facilmente convertida em *Issues* para humanos ou agentes.
+
+### 4.5. Relatório de Análise (`analysis-report.md`) — Portão de Qualidade
+* **Viés:** Auditoria e Compliance Técnico.
+* **Quando é criado:** Antes de gerar a primeira linha de código.
+* **Finalidade:** Usar a IA (ou revisão manual) para fazer uma **análise cruzada** entre todos os artefatos anteriores, identificando:
+  * Violações à `constitution.md`;
+  * Requisitos da `spec.md` que ficaram de fora do `plan.md`;
+  * Itens do `plan.md` sem tarefas correspondentes em `tasks.md`;
+  * Tarefas "órfãs" ou inventadas sem origem na especificação.
+
+### 4.6. `AGENT.md` — A Camada do Agente (Entrada Única para Qualquer IA)
+
+* **Viés:** Governança operacional do agente.
+* **Quando é criado:** No início do projeto, junto da Constituição — e atualizado sempre que uma regra permanente de trabalho mudar.
+* **Finalidade:** Ser a **fonte única da verdade para qualquer agente de IA** que trabalhe no projeto (Claude Code, Antigravity, Gemini, Muse ou outro ainda não inventado). É o primeiro arquivo que o agente lê — e o que amarra todos os demais.
+
+**O problema que ele resolve:** cada ferramenta de agente procura um arquivo próprio — o Claude Code lê `CLAUDE.md`, o Gemini lê `GEMINI.md`, o Antigravity lê `.agent/rules/`. Se as instruções forem escritas em cada um deles, elas **bifurcam e derivam** com o tempo (o mesmo mal que ataca qualquer documentação duplicada). A solução é inverter a relação:
+
+* **`AGENT.md` (raiz do projeto)** concentra tudo: é o arquivo principal e o único com conteúdo.
+* **Arquivos-ponteiro** (`CLAUDE.md`, `GEMINI.md`, `.agent/rules/`…) são finos — três a cinco linhas mandando ler o `AGENT.md` integralmente antes de qualquer leitura ou alteração. Muitas portas, **uma só verdade**.
+
+**O que deve conter:**
+1. **Ordem obrigatória de leitura** (ex.: `AGENT.md` → `constitution.md` → `spec.md` → `DECISIONS.md` → `BACKLOG.md`/pendências → README técnico);
+2. **Resumo do projeto e do ambiente:** o que é, stack, como rodar, como testar, onde ficam código e dados, repositório e ciclo de trabalho;
+3. **Protocolo de comunicação e governança com o humano:** linguagem esperada, o que é ideia para discutir × ordem para executar, quando pedir aprovação, como reportar testes (inclusive o que **não** foi testado);
+4. **Resumo executivo da Constituição** — apontando para ela, sem duplicar o texto (a Constituição manda; o `AGENT.md` referencia);
+5. **Pontos sensíveis do código:** o que não pode quebrar, com o motivo de cada item;
+6. **Checklist de entrega:** testes verdes, documentação atualizada na mesma entrega, padrão de commits e o que o humano precisa fazer em seguida.
+
+**Relação com os demais artefatos:** o `AGENT.md` não substitui `constitution.md`, `spec.md` nem o registro de decisões — ele é a **porta de entrada** que obriga o agente a passar por todos eles, na ordem certa, antes de agir. Sem ele, o SDD depende de o humano repetir as instruções a cada sessão; com ele, o projeto se explica sozinho para o próximo agente.
+
+**Exemplo de arquivo-ponteiro (`CLAUDE.md`):**
+```markdown
+# Instrução obrigatória (Claude Code)
+
+Antes de qualquer leitura, resposta de projeto ou alteração neste repositório,
+**leia integralmente `AGENT.md`** na raiz do projeto.
+
+`AGENT.md` é a fonte única da verdade: contém o protocolo de comunicação com o
+usuário, as regras permanentes de trabalho, os pontos sensíveis e a ordem
+obrigatória de leitura dos demais documentos.
+```
+
+---
+
+## 5. Como Implementar o SDD no Início do Projeto
+
+O fluxo completo do SDD é composto por **7 passos (0 a 6)** com portões de validação humana bem definidos:
+
+```text
+[0. Constituição] ──► [1. Especificar (v1)] ──► [2. Clarificar (v2)] ──► 🛑 PORTÃO HUMANO
+                                                                                │
+[6. Implementar] ◄── 🛑 PORTÃO HUMANO ◄── [5. Analisar] ◄── [4. Tarefas] ◄── [3. Planejar]
+        │
+        ▼
+  (Mudança de requisito? Volte sempre ao Passo 1 — nunca edite o código diretamente!)
+```
+
+### Passo a Passo Operacional
+
+1. **Passo 0 — Estabeleça a Constituição:** Crie o `specs/constitution.md` com as diretrizes arquiteturais, de segurança, testes e qualidade da equipe.
+2. **Passo 0.5 — Crie a Camada do Agente:** Crie o `AGENT.md` na raiz (resumo do projeto, governança, pontos sensíveis e a ordem obrigatória de leitura) e os arquivos-ponteiro das ferramentas de agente em uso (`CLAUDE.md`, `GEMINI.md`…), todos apontando para ele (ver 4.6).
+2. **Passo 1 — Escreva a Especificação (v1.0):** Redija o `specs/spec.md` focado apenas no problema, regras de negócio, casos de borda e fora de escopo.
+3. **Passo 2 — Execute a Clarificação (v2.0):** Peça ao agente de IA para ler a `spec.md` e apontar ambiguidades, lacunas ou contradições por meio de perguntas objetivas. Incorpore suas respostas de volta na `spec.md`.
+   * 🛑 **Portão Humano 1:** Revise e aprove a `spec.md` final.
+4. **Passo 3 — Gere o Plano Técnico:** Solicite à IA a criação do `specs/plan.md` baseado na `spec.md` e restrito pela `constitution.md`. Valide arquitetura, contratos e modelo de dados.
+5. **Passo 4 — Quebre em Tarefas:** Gere o `specs/tasks.md` com tarefas atômicas, ordenadas e com critérios de conclusão claros.
+6. **Passo 5 — Rode a Análise de Consistência:** Peça à IA uma auditoria cruzada entre Constituição, Spec, Plano e Tarefas para eliminar requisitos órfãos ou escopo inventado.
+   * 🛑 **Portão Humano 2:** Revise o relatório e aprove o início da codificação.
+7. **Passo 6 — Implementação Incremental:** Instrua o agente a executar **uma tarefa por vez** (`T01`, depois `T02`...), validando compilação e testes a cada passo e gerando um commit rastreável por tarefa.
+   * 🛑 **Portão Humano 3:** Revise o código gerado e os testes antes de avançar.
+
+### Regras de Ouro para Sustentação (Pós-Entrega)
+* **Spec e Código no mesmo Commit:** Se há um commit alterando código de negócio sem alteração na especificação, existe um desvio de processo. Spec desatualizada vira documentação morta.
+* **Falhou? Volte ao Artefato:** Se a implementação falhou ou gerou comportamento indesejado, corrija a tarefa ou a especificação — não fique remendando código via prompts soltos.
+* **Ferramental:** O método pode ser aplicado apenas com arquivos Markdown e disciplina, ou acelerado por ferramentas dedicadas como **GitHub Spec Kit** (open source), **OpenSpec** ou **Kiro**, integradas a agentes como GitHub Copilot, Claude Code, Cursor ou Gemini CLI. **O método é o mais importante; a ferramenta é apenas o acelerador.**
+
+### Armadilhas Comuns a Evitar
+* ❌ **Spec vaga:** Especificação genérica gera código genérico (e errado) em velocidade recorde.
+* ❌ **Excesso de cerimônia:** Não aplique burocracia excessiva em scripts descartáveis ou tarefas triviais.
+* ❌ **Aprovação automática:** Aceitar outputs da IA sem leitura crítica anula os benefícios do SDD.
+* ❌ **Spec abandonada:** Alterar o código diretamente em produção sem atualizar a spec quebra a fonte de verdade.
+
+---
+
+## 6. Exemplo Básico Completo: API Geradora de Senhas Fortes
+
+Abaixo está um exemplo enxuto e funcional demonstrando como os 4 documentos principais e o prompt de execução se conectam no início de um projeto real.
+
+### 6.1. `specs/constitution.md`
+```markdown
+# Constituição do Projeto
+
+## 1. Stack e Arquitetura
+- Runtime: .NET 10 (C#) com Minimal APIs.
+- Persistência: SQLite utilizando Entity Framework Core.
+- Camadas: Endpoints HTTP NÃO acessam o banco de dados diretamente; toda comunicação ocorre via camada de Serviço.
+- Regras de negócio nunca devem residir em HTTP handlers ou endpoints.
+- Nenhuma nova dependência/pacote NuGet pode ser adicionada sem justificativa explícita no `plan.md`.
+
+## 2. Qualidade e Testes
+- Framework de testes: xUnit.
+- Toda regra de negócio deve possuir testes de unidade cobrindo caminho feliz e casos de borda.
+- Todo endpoint deve possuir ao menos um teste de integração.
+- Erros de validação devem retornar HTTP 400 seguindo o padrão RFC 7807 (Problem Details).
+- O projeto deve compilar sem erros ou warnings.
+
+## 3. Convenções
+- Datas e horários devem ser sempre armazenados e retornados em UTC.
+- Commits devem referenciar o ID da tarefa (ex.: `feat(T02): implementa serviço gerador de senhas`).
+```
+
+### 6.2. `specs/spec.md`
+```markdown
+# Especificação: Gerador e Consulta de Senhas Fortes
+
+## 1. Problema e Objetivo
+Usuários e sistemas internos precisam gerar senhas fortes padronizadas e recuperá-las temporariamente por meio de um identificador único.
+
+## 2. Requisitos Funcionais (RF)
+- **RF01 — Gerar Senha:** O sistema deve gerar uma senha forte aleatória, armazená-la e retornar um identificador único (GUID) associado.
+- **RF02 — Consultar Senha:** Dado um identificador único (GUID) válido, o sistema deve retornar a senha correspondente.
+
+## 3. Regras de Negócio (RN)
+- **RN01:** A senha gerada deve conter no mínimo 16 caracteres.
+- **RN02:** A senha deve conter obrigatoriamente letras maiúsculas, minúsculas, números e caracteres especiais.
+- **RN03:** A senha não pode conter espaços em branco.
+
+## 4. Casos de Borda e Exceções
+- **CB01:** Ao consultar um GUID inexistente, o sistema deve informar que o registro não foi encontrado.
+- **CB02:** Ao consultar com um formato de identificador inválido, o sistema deve retornar erro de validação.
+
+## 5. Fora de Escopo (Não Implementar)
+- Autenticação e autorização de usuários.
+- Criptografia avançada em repouso ou expiração automática (TTL) de senhas.
+- Interface gráfica (Frontend).
+
+## 6. Critérios de Aceite (CA)
+- **CA01:** Solicitar a geração retorna um GUID válido e a senha persistida atende integralmente a RN01, RN02 e RN03.
+- **CA02:** Consultar o GUID retornado no CA01 devolve exatamente a mesma senha gerada.
+- **CA03:** Consultar um GUID não registrado retorna status de não encontrado sem gerar erro interno.
+```
+
+### 6.3. `specs/plan.md`
+```markdown
+# Plano Técnico: API Geradora de Senhas Fortes
+
+## 1. Arquitetura
+Estrutura em camadas conforme `constitution.md`:
+- `Endpoints/`: Mapeamento das rotas Minimal API (`PasswordEndpoints.cs`).
+- `Services/`: Lógica de geração e validação (`PasswordService.cs`).
+- `Data/`: Contexto EF Core (`AppDbContext.cs`) e entidade `PasswordRecord`.
+
+## 2. Modelo de Dados (`PasswordRecord`)
+- `Id` (Guid, Chave Primária)
+- `Value` (string, Obrigatório, mínimo 16 chars)
+- `CreatedAtUtc` (DateTime, UTC)
+
+## 3. Contratos de API
+- **POST `/api/passwords`**
+  - Retorno `201 Created`: `{ "id": "guid", "createdAtUtc": "iso-8601" }`
+- **GET `/api/passwords/{id:guid}`**
+  - Retorno `200 OK`: `{ "id": "guid", "password": "string", "createdAtUtc": "iso-8601" }`
+  - Retorno `404 Not Found`: Problem Details (quando não encontrado)
+  - Retorno `400 Bad Request`: Problem Details (quando formato inválido)
+
+## 4. Decisões Técnicas
+- Utilizar `System.Security.Cryptography.RandomNumberGenerator` (nativo do .NET) para geração segura sem adicionar pacotes externos.
+```
+
+### 6.4. `specs/tasks.md`
+```markdown
+# Plano de Tarefas
+
+| ID | Tarefa | Origem | Dependência | Critério de Conclusão (DoD) |
+| :--- | :--- | :--- | :--- | :--- |
+| **T01** | Inicializar solution .NET 10, projeto Web API, projeto de testes xUnit e configurar EF Core com SQLite (`AppDbContext` e `PasswordRecord`). | Constituição, Plan §1–2 | Nenhuma | Projeto compila sem warnings e migração inicial é aplicada no SQLite. |
+| **T02** | Implementar `PasswordService` com lógica de geração atendendo tamanho, caracteres especiais e ausência de espaços. | RF01, RN01, RN02, RN03 | T01 | Testes unitários cobrindo RN01–RN03 passam 100%. |
+| **T03** | Implementar endpoint `POST /api/passwords` integrado ao `PasswordService` para persistir e retornar o GUID. | RF01, CA01, Plan §3 | T02 | Teste de integração confirma status `201` e registro salvo no banco. |
+| **T04** | Implementar endpoint `GET /api/passwords/{id}` com tratamento `404` e `400` (Problem Details). | RF02, CB01, CB02, CA02, CA03 | T03 | Testes de integração validam retorno `200`, `404` e `400` com Problem Details. |
+```
+
+### 6.5. Exemplo de Prompt Controlado para o Agente de IA (Passo 6)
+Ao acionar o agente de IA para implementar, **restrinja o escopo a uma única tarefa por vez**:
+
+> *"Leia os arquivos `specs/constitution.md`, `specs/spec.md`, `specs/plan.md` e `specs/tasks.md`. Implemente **exclusivamente a tarefa T02** dentro da pasta `src/`.*
+>
+> *Regras obrigatórias:*
+> *1. Não implemente nenhuma outra tarefa fora da T02.*
+> *2. Não altere arquivos fora do escopo necessário para a T02.*
+> *3. Respeite integralmente a `constitution.md`.*
+> *4. Escreva os testes unitários exigidos pelo Critério de Conclusão da T02 e garanta que todos passem sem warnings."*
+
+---
+
+## 7. Checklist Rápido de Prontidão (Início de Projeto)
+
+Antes de liberar o time ou os agentes de IA para codificar em um novo projeto SDD, valide:
+
+- [ ] A pasta `specs/` está criada e versionada no repositório Git.
+- [ ] O `AGENT.md` existe na raiz com a ordem obrigatória de leitura, e cada ferramenta de agente em uso tem seu arquivo-ponteiro (`CLAUDE.md`, `GEMINI.md`…) apontando para ele.
+- [ ] O `AGENT.md` referencia Constituição, Spec e Decisões sem duplicar o conteúdo deles.
+- [ ] A `constitution.md` define claramente arquitetura, padrões, segurança e política de testes.
+- [ ] A `spec.md` não menciona tecnologias, possui requisitos testáveis e lista o que está **fora de escopo**.
+- [ ] A etapa de clarificação foi executada e revisada por um humano.
+- [ ] O `plan.md` respeita integralmente a `constitution.md`.
+- [ ] As tarefas em `tasks.md` são pequenas, ordenadas, rastreáveis e possuem definição de pronto.
+- [ ] A análise cruzada confirmou que não há requisitos órfãos nem tarefas inventadas.

@@ -1,0 +1,101 @@
+# SPEC — [NOME DO PROJETO]
+
+| Campo | Valor |
+| --- | --- |
+| Projeto | [NOME E DESCRIÇÃO EM UMA LINHA] |
+| Versão da spec | **v0.1 — [RÓTULO DA VERSÃO EM MAIÚSCULAS]** |
+| Data | [DD/MM/AAAA] |
+| Autor | [QUEM ESCREVEU, A PARTIR DE QUÊ] |
+| Estado | [ONDE O PROJETO ESTÁ AGORA, EM UMA OU DUAS FRASES HONESTAS] |
+
+> **Nota de leitura.** Tudo o que não está decidido está marcado **[A CONFIRMAR]**
+> e listado na seção de pontos abertos. Nenhuma ambiguidade foi resolvida
+> silenciosamente.
+
+<!-- COMO USAR ESTE ESQUELETO: ele replica a estrutura que funcionou em
+     projetos reais. Mantenha as seções que servem, remova as que não servem
+     e registre a remoção no histórico. O que não pode faltar: histórico de
+     versões, regras numeradas e pontos abertos explícitos. -->
+
+---
+
+## Histórico de versões
+
+| Versão | Data | Mudança |
+| --- | --- | --- |
+| v0.1 | [DD/MM/AAAA] | Criação da spec. [EXEMPLO DE LINHA: rascunho para aprovação; nenhum código construído.] |
+| | | |
+
+---
+
+## 1. Objetivo e escopo
+
+### 1.1 Objetivo
+
+[O QUE O PROJETO FAZ E PARA QUEM, EM LINGUAGEM DE PRODUTO. Se ninguém consegue
+derivar um teste de um requisito, ele não é um requisito — reescreva até ser.]
+
+### 1.2 Dentro do escopo
+
+- [ENTREGÁVEL OU CAPACIDADE 1]
+- [ENTREGÁVEL OU CAPACIDADE 2]
+
+### 1.3 Fora do escopo (explícito)
+
+<!-- A seção mais importante para trabalhar com IA: é ela que impede o agente
+     de "inventar" funcionalidade plausível que ninguém pediu. -->
+
+- **[O QUE NÃO SERÁ FEITO]** — [motivo em meia frase, se ajudar].
+
+---
+
+## 2. Arquitetura
+
+[AS CAMADAS OU PARTES DO SISTEMA E A NATUREZA DE CADA UMA: o que mora onde,
+o que versiona junto, o que fica fora do Git e por quê. Diagrama em texto é
+bem-vindo.]
+
+| Camada | O que é | Onde mora |
+| --- | --- | --- |
+| [CAMADA 1] | [DESCRIÇÃO] | [REPOSITÓRIO / LOCAL / SERVIÇO] |
+| [CAMADA 2] | [DESCRIÇÃO] | [REPOSITÓRIO / LOCAL / SERVIÇO] |
+
+---
+
+## 3. Regras de negócio
+
+<!-- Numere tudo: RN-[PREFIXO]NN. Regra numerada é regra que teste, decisão e
+     commit conseguem referenciar. Agrupe por domínio com prefixos próprios
+     (RN-CT, RN-UX…) se o projeto crescer. -->
+
+- **RN-01 — [NOME DA REGRA].** [A regra em uma ou duas frases verificáveis.]
+- **RN-02 — [NOME DA REGRA].** [EXEMPLO DE REDAÇÃO: "Todo registro exibe a
+  data de criação; registro sem data é defeito de importação, não estado
+  válido."]
+
+---
+
+## 4. Formato e dados
+
+[FORMATOS DE TROCA, SCHEMAS, CONVENÇÕES DE ARQUIVO — o contrato que outras
+partes (ou outros agentes) consomem. Mudança aqui costuma ser decisão:
+registre em `DECISIONS.md`.]
+
+---
+
+## 5. Pontos abertos — [A CONFIRMAR]
+
+<!-- Toda ambiguidade viva mora aqui, numerada, até ser decidida. Ponto
+     decidido sai da lista e a resolução entra no histórico de versões. -->
+
+1. **[A CONFIRMAR]** [A PERGUNTA EM ABERTO] — [contexto mínimo para decidir].
+
+---
+
+## 6. Estado atual e pendências
+
+[O RETRATO DO DIA, REESCRITO A CADA ENTREGA RELEVANTE: o que está pronto, o
+que está pela metade, o que aguarda decisão e o que o humano precisa fazer.
+É esta seção que permite abrir um chat novo só com a leitura obrigatória,
+sem resumo manual. Pendências com critério de pronto moram no `BACKLOG.md`;
+aqui fica o retrato, lá fica a fila.]

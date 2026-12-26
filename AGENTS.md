@@ -11,7 +11,7 @@
 > 2. `CONSTITUTION.md` (os princípios inegociáveis do projeto)
 > 3. `SPEC.md` (especificação viva e completa; comece pelo histórico de versões)
 > 4. `DECISIONS.md` (decisões já tomadas e escolhas já descartadas)
-> 5. `BACKLOG.md` (pendências conhecidas, com critério de pronto)
+> 5. `BACKLOG.md` (pendências conhecidas, com critério de validação e situação)
 > 6. `specs/<funcionalidade>/` (plano e tarefas), se a funcionalidade em curso
 >    tiver pasta própria
 > 7. [README TÉCNICO / OUTRO DOCUMENTO, SE HOUVER]
@@ -61,8 +61,12 @@
   [DEFINA O ÁRBITRO: ex. o veredito do humano no aparelho prevalece].
 - **Decisão do humano vira registro escrito na mesma passada:** comportamento
   muda → `SPEC.md` atualizada com bump de versão e entrada no histórico;
-  decisão estrutural → `DECISIONS.md`; pendência nova → `BACKLOG.md`.
-  Spec defasada é defeito.
+  decisão estrutural → `DECISIONS.md`; pendência nova → `BACKLOG.md`,
+  com origem, "validado quando" e situação. Spec defasada é defeito.
+- **Entrega por pull request:** toda mudança entra na versão principal
+  (`main`) por pull request, nunca direto. O título diz, em linguagem de
+  produto, o que mudou para quem usa. O agente abre e só junta depois da
+  aprovação do humano.
 - **Economia de iterações:** a cota de uso de IA é limitada. Agrupe mudanças
   relacionadas e não faça trabalho que não foi pedido.
 
@@ -98,7 +102,10 @@ Antes de considerar qualquer mudança pronta, **qualquer agente** deve:
 2. **Documentação sincronizada na mesma entrega:** `SPEC.md` atualizada
    (bump + histórico) se o comportamento mudou; `DECISIONS.md` se houve
    decisão; `BACKLOG.md` se surgiu ou fechou pendência.
-3. **Commits em [PADRÃO — ex.: Conventional Commits]**, um assunto por commit.
-4. **Entrega transparente:** informar o que mudou, como foi testado, o que
+3. **Pendência vinculada à entrega:** ao encerrar um item do `BACKLOG.md`,
+   mova-o para "Concluídas" com a data e o `PR #n`, no mesmo pull request
+   (abra o PR, anote o número e envie a anotação antes de juntar).
+4. **Commits em [PADRÃO — ex.: Conventional Commits]**, um assunto por commit.
+5. **Entrega transparente:** informar o que mudou, como foi testado, o que
    **não** foi testado e o que falta o humano fazer. O trabalho só está
    "pronto" depois da validação dele.

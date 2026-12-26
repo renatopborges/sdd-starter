@@ -40,7 +40,7 @@ O kit tem três camadas:
    qualquer agente — lê primeiro.
 5. **`DECISIONS.md` e `BACKLOG.md` nascem quase vazios** e crescem com o
    projeto: decisão estrutural tomada entra no registro com o porquê;
-   pendência conhecida entra no backlog com origem e critério de pronto.
+   pendência conhecida entra no backlog com origem, critério de validação e situação.
 6. **Revise o `.gitignore` e a `LICENSE`.** O `.gitignore` já bloqueia chaves e
    pastas de dados; ajuste ao seu projeto. A licença MIT vale para este kit: o
    código do seu projeto pode ter outra, ou nenhuma.
@@ -57,7 +57,7 @@ O kit tem três camadas:
 | `CONSTITUTION.md` | As leis inegociáveis do projeto. Muda raramente, e só por decisão expressa. |
 | `SPEC.md` | A especificação viva: objetivo, regras, casos de borda, critérios de aceite, formato, pontos abertos, estado atual. |
 | `DECISIONS.md` | Registro ADR enxuto: data, decisão, por quê, estado. |
-| `BACKLOG.md` | Pendências conhecidas, cada uma com origem e critério de pronto. |
+| `BACKLOG.md` | Pendências conhecidas, cada uma com origem, critério de validação e situação; as concluídas ficam com a data e o pull request. |
 | `.gitignore` | O que nunca vai para o Git: chaves, configuração local e dados reais. |
 | `LICENSE` | Licença MIT deste kit. |
 | `exemplo/` | Os documentos preenchidos de um projeto fictício (ContaCerta), só para mostrar a forma. |

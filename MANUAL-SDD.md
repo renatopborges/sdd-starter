@@ -7,6 +7,8 @@
 > **Versão 2.1 (19/12/2026):** estrutura de arquivos alinhada à do kit (documentos permanentes na raiz; plano, tarefas e análise opcionais, por funcionalidade), seção 4.7 (`DECISIONS.md` e `BACKLOG.md`) e crédito ao curso de origem.
 >
 > **Versão 2.2 (26/12/2026):** adoção do padrão aberto **`AGENTS.md`** (no plural) como arquivo central lido nativamente pela maioria dos agentes, importação automática via `@AGENTS.md` em `CLAUDE.md` e `GEMINI.md`, e inclusão de `.github/copilot-instructions.md`.
+>
+> **Versão 2.3 (26/12/2026):** entrega por **pull request** em todos os projetos, pendência concluída vinculada à entrega e novo formato do `BACKLOG.md`: linha **Situação**, seção **Concluídas** e *"validado quando"* no lugar de *"pronto quando"*, que era lido como prazo (seções 4.7 e 4.8).
 
 ---
 
@@ -96,7 +98,7 @@ meu-projeto/
 ├── CONSTITUTION.md            # Passo 0: Leis e guard-rails globais do projeto
 ├── SPEC.md                    # Passos 1 e 2: O quê e Por quê (especificação viva)
 ├── DECISIONS.md               # Registro das decisões e dos seus porquês (ver 4.7)
-├── BACKLOG.md                 # Pendências com critério de pronto (ver 4.7)
+├── BACKLOG.md                 # Pendências com critério de validação (ver 4.7)
 ├── specs/                     # OPCIONAL: uma pasta por funcionalidade grande
 │   └── <funcionalidade>/
 │       ├── plan.md            # Passo 3: O Como (Arquitetura e Tecnologia)
@@ -183,7 +185,19 @@ obrigatória de leitura dos demais documentos.
 * **Viés:** Governança e continuidade.
 * **Quando são criados:** No início do projeto, quase vazios; crescem com ele.
 * **`DECISIONS.md`:** registra cada decisão estrutural ou de produto com data, porquê, alternativas descartadas e estado. Evita que alguém (humano ou agente) proponha de novo, meses depois, o que já foi descartado.
-* **`BACKLOG.md`:** lista as pendências conhecidas, cada uma com origem e um *"pronto quando"* verificável. Pendência sem critério de pronto é desejo, não item de backlog.
+* **`BACKLOG.md`:** lista as pendências conhecidas, cada uma com origem, um *"validado quando"* verificável e a **situação**: *com o dono*, *pronto para o agente* ou *em espera — motivo*. Pendência sem critério de validação é desejo, não item de backlog. Item concluído não é apagado: vai para a seção **Concluídas**, com a data e o pull request da entrega (ou *sem entrega vinculada*, quando foi decisão ou teste do humano).
+* **Para incluir uma pendência por qualquer agente**, com o projeto aberto:
+
+> *Registre no BACKLOG.md deste projeto a pendência: [o que falta]. Inclua a origem, o critério de "validado quando" e a situação: [com o dono / pronto para o agente / em espera]. Só registre, não implemente.*
+
+* **Projetos com o formato antigo:** troque *"Pronto quando"* por *"Validado quando"*, acrescente a **Situação** em cada item e crie a seção **Concluídas**.
+
+### 4.8. Entrega por Pull Request
+
+* **Viés:** Governança e rastreabilidade.
+* **Regra:** toda mudança entra na versão principal (`main`) por pull request, com título que diga o que mudou para quem usa. O agente abre; o humano aprova antes de juntar.
+* **Por quê:** cada entrega ganha um link único, que mostra em detalhe tudo o que subiu, e a pendência concluída aponta para ele.
+* **Exceção:** a primeira carga do repositório, quando ainda não existe versão principal para comparar.
 
 ---
 
@@ -348,6 +362,8 @@ Antes de liberar o time ou os agentes de IA para codificar em um novo projeto SD
 - [ ] O `AGENTS.md` referencia Constituição, Spec e Decisões sem duplicar o conteúdo deles.
 - [ ] A `CONSTITUTION.md` define claramente arquitetura, padrões, segurança e política de testes.
 - [ ] Na `SPEC.md`, requisitos e regras não mencionam tecnologia e são testáveis, há critérios de aceite e está listado o que fica **fora de escopo**.
+- [ ] O `BACKLOG.md` tem a **Situação** em cada item e a seção **Concluídas**.
+- [ ] As entregas entram na versão principal por pull request.
 - [ ] A etapa de clarificação foi executada e revisada por um humano.
 
 **Só para funcionalidades com pasta própria em `specs/`:**

@@ -12,7 +12,7 @@
 > 2. `CONSTITUTION.md` (os 6 princípios inegociáveis)
 > 3. `SPEC.md` (especificação viva; comece pelo histórico de versões)
 > 4. `DECISIONS.md` (decisões já tomadas — D01–D03)
-> 5. `BACKLOG.md` (pendências conhecidas, com critério de pronto)
+> 5. `BACKLOG.md` (pendências conhecidas, com critério de validação e situação)
 
 ---
 
@@ -74,6 +74,8 @@
 1. `python testes.py` verde antes de publicar; regra nova ganha teste novo.
 2. `SPEC.md` sincronizada na mesma entrega (bump + histórico); decisão nova
    em `DECISIONS.md`; pendência nova ou fechada em `BACKLOG.md`.
-3. Commits em Conventional Commits, um assunto por commit.
+3. Entrega por pull request, aprovado por ele antes de juntar; pendência
+   encerrada vai para "Concluídas" com o `PR #n`.
+4. Commits em Conventional Commits, um assunto por commit.
 4. Entrega transparente: o que mudou, como foi testado, o que não foi, e o
    que falta ele fazer (em geral: Pull e conferir a consolidação do mês).

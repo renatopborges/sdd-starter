@@ -1,12 +1,13 @@
-# [NOME DO PROJETO] — Guia Único para Agentes de IA (`AGENT.md`)
+# [NOME DO PROJETO] — Guia Único para Agentes de IA (`AGENTS.md`)
 
 > **Fonte única da verdade** para qualquer agente de IA ([FERRAMENTAS QUE VOCÊ
-> USA: Claude Code, Antigravity, Gemini, Muse ou outro]) que trabalhe em
-> **[NOME DO PROJETO]**. Os arquivos `CLAUDE.md`, `GEMINI.md` e demais
-> arquivos-ponteiro apontam para cá.
+> USA: Claude Code, Antigravity, Gemini, Codex, Copilot, Cursor ou outro]) que
+> trabalhe em **[NOME DO PROJETO]**. Lido nativamente pela maioria dos agentes;
+> os ponteiros `CLAUDE.md`, `GEMINI.md` e `.github/copilot-instructions.md`
+> apontam para cá.
 >
 > **Ordem obrigatória de leitura antes de qualquer mudança:**
-> 1. Este arquivo (`AGENT.md`)
+> 1. Este arquivo (`AGENTS.md`)
 > 2. `CONSTITUTION.md` (os princípios inegociáveis do projeto)
 > 3. `SPEC.md` (especificação viva e completa; comece pelo histórico de versões)
 > 4. `DECISIONS.md` (decisões já tomadas e escolhas já descartadas)
@@ -17,7 +18,7 @@
 
 <!-- COMO PREENCHER: este arquivo é esqueleto. Substitua os [PLACEHOLDERS],
      apague os comentários de orientação e mantenha o tom: denso, direto,
-     sem burocracia. O AGENT.md bom é o que um agente que nunca viu o projeto
+     sem burocracia. O AGENTS.md bom é o que um agente que nunca viu o projeto
      lê em 5 minutos e já sabe trabalhar sem quebrar nada. -->
 
 ---

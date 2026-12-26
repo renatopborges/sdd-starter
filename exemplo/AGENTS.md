@@ -1,13 +1,14 @@
-# ContaCerta — Guia Único para Agentes de IA (`AGENT.md`)
+# ContaCerta — Guia Único para Agentes de IA (`AGENTS.md`)
 
 > **EXEMPLO PREENCHIDO — projeto fictício, só para mostrar a forma.**
 
 > **Fonte única da verdade** para qualquer agente de IA (Claude Code,
-> Antigravity, Gemini ou outro) que trabalhe no **ContaCerta**. Os arquivos
-> `CLAUDE.md` e `GEMINI.md` apontam para cá.
+> Antigravity, Gemini, Copilot ou outro) que trabalhe no **ContaCerta**. Lido
+> nativamente pela maioria dos agentes; `CLAUDE.md`, `GEMINI.md` e
+> `.github/copilot-instructions.md` apontam para cá.
 >
 > **Ordem obrigatória de leitura antes de qualquer mudança:**
-> 1. Este arquivo (`AGENT.md`)
+> 1. Este arquivo (`AGENTS.md`)
 > 2. `CONSTITUTION.md` (os 6 princípios inegociáveis)
 > 3. `SPEC.md` (especificação viva; comece pelo histórico de versões)
 > 4. `DECISIONS.md` (decisões já tomadas — D01–D03)

@@ -9,9 +9,10 @@ mora em arquivos, versionados junto do projeto.
 SDD é desenvolver a partir de uma **especificação que é a fonte única da verdade**:
 antes do código, o projeto declara o que não se negocia (constituição), o que se
 quer e por quê (spec), registra por que decidiu o que decidiu (decisões) e lista o
-que falta (backlog). Sobre esse conjunto, o **`AGENT.md`** é a porta de entrada de
-qualquer agente de IA: um arquivo só com as instruções de trabalho, e arquivos
-finos por ferramenta (`CLAUDE.md`, `GEMINI.md`…) apontando para ele — muitas
+que falta (backlog). Sobre esse conjunto, o **`AGENTS.md`** é a porta de entrada
+padrão de qualquer agente de IA: um arquivo só com as instruções de trabalho
+(lido nativamente pela maioria das ferramentas) e três ponteiros finos para as
+exceções (`CLAUDE.md`, `GEMINI.md` e `.github/copilot-instructions.md`) — muitas
 portas, uma só verdade.
 
 O kit tem três camadas:
@@ -33,9 +34,10 @@ O kit tem três camadas:
 3. **Depois a `SPEC.md`.** Objetivo, regras de negócio numeradas, o que está
    fora de escopo e o que ainda está **[A CONFIRMAR]**. Ambiguidade se marca,
    nunca se resolve em silêncio.
-4. **Ajuste o `AGENT.md`.** Ele amarra tudo: ordem obrigatória de leitura,
-   resumo do projeto, como rodar, governança com o humano e checklist de
-   entrega. É o arquivo que o próximo agente — qualquer agente — lê primeiro.
+4. **Ajuste o `AGENTS.md` (e o nome do projeto nos ponteiros).** Ele amarra
+   tudo: ordem obrigatória de leitura, resumo do projeto, como rodar, governança
+   com o humano e checklist de entrega. É o arquivo que o próximo agente —
+   qualquer agente — lê primeiro.
 5. **`DECISIONS.md` e `BACKLOG.md` nascem quase vazios** e crescem com o
    projeto: decisão estrutural tomada entra no registro com o porquê;
    pendência conhecida entra no backlog com origem e critério de pronto.
@@ -50,8 +52,8 @@ O kit tem três camadas:
 | Arquivo | Papel |
 | --- | --- |
 | `MANUAL-SDD.md` | O método completo: SDD, documentos essenciais, fluxo de implementação, armadilhas. |
-| `AGENT.md` | Guia único para qualquer agente de IA que trabalhe no projeto. |
-| `CLAUDE.md` / `GEMINI.md` | Ponteiros finos: mandam ler o `AGENT.md` antes de qualquer coisa. Um por ferramenta de agente em uso. |
+| `AGENTS.md` | Guia único para qualquer agente de IA que trabalhe no projeto (padrão aberto lido nativamente por Codex, Antigravity, Cursor, Windsurf, Copilot no VS Code/CLI, Jules, Cline, Kiro e Zed). |
+| `CLAUDE.md` / `GEMINI.md` / `.github/copilot-instructions.md` | Ponteiros finos: importam ou mandam ler o `AGENTS.md` antes de qualquer coisa, cobrindo Claude Code, Gemini CLI e o Copilot em IDEs corporativas (Visual Studio, JetBrains) e na web. |
 | `CONSTITUTION.md` | As leis inegociáveis do projeto. Muda raramente, e só por decisão expressa. |
 | `SPEC.md` | A especificação viva: objetivo, regras, casos de borda, critérios de aceite, formato, pontos abertos, estado atual. |
 | `DECISIONS.md` | Registro ADR enxuto: data, decisão, por quê, estado. |
@@ -70,9 +72,10 @@ O manual nasceu de um curso sobre SDD no Canal Balta no YouTube
 transcrito pelo **Sonato** (ferramenta pessoal de transcrição), o texto bruto foi
 estruturado pelo **Gemini** num manual de início de projetos, e a prática de três
 projetos reais — **Sonato**, **NatoDash** e **Plataforma NatoLearn** — acrescentou
-a camada que faltava: o `AGENT.md` como entrada única para qualquer agente, com
-arquivos-ponteiro por ferramenta. Este kit é essa experiência destilada em molde:
-molde de *processo*, que é onde molde ajuda em vez de limitar.
+a camada que faltava: o `AGENTS.md` como entrada única para qualquer agente, com
+arquivos-ponteiro para as ferramentas que ainda exigem nome próprio. Este kit é
+essa experiência destilada em molde: molde de *processo*, que é onde molde ajuda
+em vez de limitar.
 
 ## Licença
 

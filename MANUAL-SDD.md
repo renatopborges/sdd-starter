@@ -2,9 +2,11 @@
 
 > **Guia prático e estratégico para iniciar projetos de software orientados a especificação com agentes de Inteligência Artificial.**
 >
-> **Versão 2 (19/12/2026):** inclui a **camada `AGENT.md`** (seção 4.6) — o arquivo de entrada único para qualquer agente de IA, com arquivos-ponteiro por ferramenta. Acréscimo a partir da prática real dos projetos Sonato, NatoDash e Plataforma NatoLearn.
+> **Versão 2 (19/12/2026):** inclui a **camada do agente** (seção 4.6) — o arquivo de entrada único para qualquer agente de IA, com arquivos-ponteiro por ferramenta. Acréscimo a partir da prática real dos projetos Sonato, NatoDash e Plataforma NatoLearn.
 >
 > **Versão 2.1 (19/12/2026):** estrutura de arquivos alinhada à do kit (documentos permanentes na raiz; plano, tarefas e análise opcionais, por funcionalidade), seção 4.7 (`DECISIONS.md` e `BACKLOG.md`) e crédito ao curso de origem.
+>
+> **Versão 2.2 (26/12/2026):** adoção do padrão aberto **`AGENTS.md`** (no plural) como arquivo central lido nativamente pela maioria dos agentes, importação automática via `@AGENTS.md` em `CLAUDE.md` e `GEMINI.md`, e inclusão de `.github/copilot-instructions.md`.
 
 ---
 
@@ -86,9 +88,11 @@ Os documentos do método se dividem em dois grupos:
 
 ```text
 meu-projeto/
-├── AGENT.md                   # Camada do agente: fonte única p/ qualquer IA (ver 4.6)
-├── CLAUDE.md                  # Ponteiro fino -> AGENT.md (um por ferramenta de agente)
-├── GEMINI.md                  # Ponteiro fino -> AGENT.md
+├── AGENTS.md                  # Camada do agente: padrão aberto p/ qualquer IA (ver 4.6)
+├── CLAUDE.md                  # Ponteiro fino (@AGENTS.md) -> Claude Code
+├── GEMINI.md                  # Ponteiro fino (@AGENTS.md) -> Gemini CLI / Antigravity
+├── .github/
+│   └── copilot-instructions.md # Ponteiro fino -> GitHub Copilot (Visual Studio, JetBrains, Web…)
 ├── CONSTITUTION.md            # Passo 0: Leis e guard-rails globais do projeto
 ├── SPEC.md                    # Passos 1 e 2: O quê e Por quê (especificação viva)
 ├── DECISIONS.md               # Registro das decisões e dos seus porquês (ver 4.7)
@@ -103,7 +107,7 @@ meu-projeto/
 
 **Quando criar a pasta da funcionalidade?** Quando ela mexe em várias partes do sistema, muda o modelo de dados ou um contrato, ou não cabe numa única entrega revisável. Abaixo disso, a `SPEC.md` atualizada e a aprovação humana bastam: os passos 3 a 5 acontecem na conversa com o agente, sem virar arquivo. Os portões humanos valem nos dois casos.
 
-> Ferramentas como o GitHub Spec Kit usam outra organização de pastas. Ao adotar uma delas, siga a da ferramenta e ajuste a ordem de leitura no `AGENT.md`.
+> Ferramentas como o GitHub Spec Kit usam outra organização de pastas. Ao adotar uma delas, siga a da ferramenta e ajuste a ordem de leitura no `AGENTS.md`.
 
 ### 4.1. `CONSTITUTION.md` — A Constituição (Guard-rails Globais)
 * **Viés:** Técnico e Governança Corporativa.
@@ -138,36 +142,39 @@ meu-projeto/
   * Itens do `plan.md` sem tarefas correspondentes em `tasks.md`;
   * Tarefas "órfãs" ou inventadas sem origem na especificação.
 
-### 4.6. `AGENT.md` — A Camada do Agente (Entrada Única para Qualquer IA)
+### 4.6. `AGENTS.md` — A Camada do Agente (Entrada Única para Qualquer IA)
 
 * **Viés:** Governança operacional do agente.
 * **Quando é criado:** No início do projeto, junto da Constituição — e atualizado sempre que uma regra permanente de trabalho mudar.
-* **Finalidade:** Ser a **fonte única da verdade para qualquer agente de IA** que trabalhe no projeto (Claude Code, Antigravity, Gemini, Muse ou outro ainda não inventado). É o primeiro arquivo que o agente lê — e o que amarra todos os demais.
+* **Finalidade:** Ser a **fonte única da verdade para qualquer agente de IA** que trabalhe no projeto (Codex, Antigravity, Claude Code, Gemini CLI, GitHub Copilot, Cursor, Windsurf ou outro). É o primeiro arquivo que o agente lê — e o que amarra todos os demais.
 
-**O problema que ele resolve:** cada ferramenta de agente procura um arquivo próprio — o Claude Code lê `CLAUDE.md`, o Gemini lê `GEMINI.md`, o Antigravity lê `.agent/rules/`. Se as instruções forem escritas em cada um deles, elas **bifurcam e derivam** com o tempo (o mesmo mal que ataca qualquer documentação duplicada). A solução é inverter a relação:
+**O problema que ele resolve:** historicamente cada ferramenta de agente inventou um arquivo próprio (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursorrules`…). Se as instruções forem escritas em cada um deles, elas **bifurcam e derivam** com o tempo (o mesmo mal que ataca qualquer documentação duplicada). Hoje o mercado convergiu para o padrão aberto **`AGENTS.md`** (no plural), e a solução combina essa porta padrão com apenas três pontes finas para as exceções:
 
-* **`AGENT.md` (raiz do projeto)** concentra tudo: é o arquivo principal e o único com conteúdo.
-* **Arquivos-ponteiro** (`CLAUDE.md`, `GEMINI.md`, `.agent/rules/`…) são finos — três a cinco linhas mandando ler o `AGENT.md` integralmente antes de qualquer leitura ou alteração. Muitas portas, **uma só verdade**.
+* **`AGENTS.md` (raiz do projeto)** concentra tudo: é o arquivo principal, o único com conteúdo e já é lido **nativamente** pela maioria dos agentes (OpenAI Codex, Antigravity, Cursor, Windsurf/Devin, GitHub Copilot no VS Code/CLI/Cloud Agent, Google Jules, Cline, Kiro, Amp e Zed).
+* **Ponteiros finos para as exceções** (`CLAUDE.md`, `GEMINI.md` e `.github/copilot-instructions.md`): três arquivos curtos que apontam para o `AGENTS.md` — cobrindo o Claude Code (que prioriza `CLAUDE.md` e importa o central via `@AGENTS.md`), o Gemini CLI (que procura `GEMINI.md` por padrão e também aceita `@AGENTS.md`) e o GitHub Copilot em IDEs corporativas (Visual Studio, JetBrains, Xcode, Eclipse e GitHub Web, onde o chat lê apenas `.github/copilot-instructions.md`). Muitas portas, **uma só verdade**.
+* **Sem dotfiles legados na raiz:** evite criar `.cursorrules`, `.windsurfrules` ou `.clinerules` — além de obsoletos (essas ferramentas já leem `AGENTS.md` nativamente), arquivos legados na raiz atrapalham editores como o Zed, que carrega apenas o primeiro arquivo de regras que encontra na ordem de busca. *(Caso use o Aider, que não carrega nenhum `.md` automaticamente, basta apontar `read: AGENTS.md` no `.aider.conf.yml` local.)*
 
 **O que deve conter:**
-1. **Ordem obrigatória de leitura** (ex.: `AGENT.md` → `CONSTITUTION.md` → `SPEC.md` → `DECISIONS.md` → `BACKLOG.md`/pendências → README técnico);
+1. **Ordem obrigatória de leitura** (ex.: `AGENTS.md` → `CONSTITUTION.md` → `SPEC.md` → `DECISIONS.md` → `BACKLOG.md`/pendências → README técnico);
 2. **Resumo do projeto e do ambiente:** o que é, stack, como rodar, como testar, onde ficam código e dados, repositório e ciclo de trabalho;
 3. **Protocolo de comunicação e governança com o humano:** linguagem esperada, o que é ideia para discutir × ordem para executar, quando pedir aprovação, como reportar testes (inclusive o que **não** foi testado);
-4. **Resumo executivo da Constituição** — apontando para ela, sem duplicar o texto (a Constituição manda; o `AGENT.md` referencia);
+4. **Resumo executivo da Constituição** — apontando para ela, sem duplicar o texto (a Constituição manda; o `AGENTS.md` referencia);
 5. **Pontos sensíveis do código:** o que não pode quebrar, com o motivo de cada item;
 6. **Checklist de entrega:** testes verdes, documentação atualizada na mesma entrega, padrão de commits e o que o humano precisa fazer em seguida.
 
-**Relação com os demais artefatos:** o `AGENT.md` não substitui `CONSTITUTION.md`, `SPEC.md` nem o registro de decisões — ele é a **porta de entrada** que obriga o agente a passar por todos eles, na ordem certa, antes de agir. Sem ele, o SDD depende de o humano repetir as instruções a cada sessão; com ele, o projeto se explica sozinho para o próximo agente.
+**Relação com os demais artefatos:** o `AGENTS.md` não substitui `CONSTITUTION.md`, `SPEC.md` nem o registro de decisões — ele é a **porta de entrada** que obriga o agente a passar por todos eles, na ordem certa, antes de agir. Sem ele, o SDD depende de o humano repetir as instruções a cada sessão; com ele, o projeto se explica sozinho para o próximo agente.
 
 **Exemplo de arquivo-ponteiro (`CLAUDE.md`):**
 ```markdown
-# Instrução obrigatória (Claude Code)
+# [NOME DO PROJETO] — Instrução obrigatória (Claude / Claude Code)
+
+@AGENTS.md
 
 Antes de qualquer leitura, resposta de projeto ou alteração neste repositório,
-**leia integralmente `AGENT.md`** na raiz do projeto.
+**leia integralmente [`AGENTS.md`](AGENTS.md)** na raiz do projeto.
 
-`AGENT.md` é a fonte única da verdade: contém o protocolo de comunicação com o
-usuário, as regras permanentes de trabalho, os pontos sensíveis e a ordem
+`AGENTS.md` é a fonte única da verdade: contém o protocolo de comunicação com o
+humano, as regras permanentes de trabalho, os pontos sensíveis e a ordem
 obrigatória de leitura dos demais documentos.
 ```
 
@@ -196,7 +203,7 @@ O fluxo completo do SDD é composto por **7 passos (0 a 6)** com portões de val
 ### Passo a Passo Operacional
 
 1. **Passo 0 — Estabeleça a Constituição:** Crie o `CONSTITUTION.md` com as diretrizes arquiteturais, de segurança, testes e qualidade da equipe.
-2. **Passo 0.5 — Crie a Camada do Agente:** Crie o `AGENT.md` na raiz (resumo do projeto, governança, pontos sensíveis e a ordem obrigatória de leitura) e os arquivos-ponteiro das ferramentas de agente em uso (`CLAUDE.md`, `GEMINI.md`…), todos apontando para ele (ver 4.6).
+2. **Passo 0.5 — Crie a Camada do Agente:** Crie o `AGENTS.md` na raiz (resumo do projeto, governança, pontos sensíveis e a ordem obrigatória de leitura) e mantenha os três ponteiros finos (`CLAUDE.md`, `GEMINI.md` e `.github/copilot-instructions.md`) apontando para ele (ver 4.6).
 3. **Passo 1 — Escreva a Especificação (v1.0):** Redija o `SPEC.md` focado apenas no problema, regras de negócio, casos de borda e fora de escopo.
 4. **Passo 2 — Execute a Clarificação (v2.0):** Peça ao agente de IA para ler a `SPEC.md` e apontar ambiguidades, lacunas ou contradições por meio de perguntas objetivas. Incorpore suas respostas de volta na `SPEC.md`.
    * 🛑 **Portão Humano 1:** Revise e aprove a `SPEC.md` final.
@@ -337,8 +344,8 @@ Ao acionar o agente de IA para implementar, **restrinja o escopo a uma única ta
 Antes de liberar o time ou os agentes de IA para codificar em um novo projeto SDD, valide:
 
 - [ ] `CONSTITUTION.md`, `SPEC.md`, `DECISIONS.md` e `BACKLOG.md` estão na raiz e versionados no repositório Git.
-- [ ] O `AGENT.md` existe na raiz com a ordem obrigatória de leitura, e cada ferramenta de agente em uso tem seu arquivo-ponteiro (`CLAUDE.md`, `GEMINI.md`…) apontando para ele.
-- [ ] O `AGENT.md` referencia Constituição, Spec e Decisões sem duplicar o conteúdo deles.
+- [ ] O `AGENTS.md` existe na raiz com a ordem obrigatória de leitura, acompanhado dos ponteiros finos (`CLAUDE.md`, `GEMINI.md` e `.github/copilot-instructions.md`) apontando para ele.
+- [ ] O `AGENTS.md` referencia Constituição, Spec e Decisões sem duplicar o conteúdo deles.
 - [ ] A `CONSTITUTION.md` define claramente arquitetura, padrões, segurança e política de testes.
 - [ ] Na `SPEC.md`, requisitos e regras não mencionam tecnologia e são testáveis, há critérios de aceite e está listado o que fica **fora de escopo**.
 - [ ] A etapa de clarificação foi executada e revisada por um humano.

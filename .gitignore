@@ -29,3 +29,20 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .idea/
+
+# Backups e exportações (dado real nunca entra no Git)
+backup.json
+backup-*.zip
+*_backup_*.zip
+*_backup_*.json
+backups/
+fotos/
+*sombra*.jsonl
+# Exportação de plataforma (ex.: o .zip gerado ao exportar um projeto do Muse)
+Muse-*.zip
+
+# Artefatos de build mobile
+*.apk
+*.aab
+*.keystore
+*.jks

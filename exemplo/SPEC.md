@@ -16,13 +16,8 @@
 
 ---
 
-## Histórico de versões
-
-| Versão | Data | Mudança |
-| --- | --- | --- |
-| v0.1 | 02/11/2026 | Criação da spec: importação e classificação por regras (D01). Nenhum código construído. |
-| v0.2 | 09/11/2026 | Lançamentos em CSV/JSON abertos (D02); caso de borda da importação repetida (CB-01). |
-| v0.3 | 02/12/2026 | Fechamento e reabertura do mês (RN-04 e RN-05), depois do primeiro fechamento real. |
+> **Histórico:** o registro do que mudou mora no `HISTORICO.md`, arquivo
+> não normativo. Esta spec contém só o texto vigente.
 
 ---
 
@@ -61,15 +56,15 @@ entendendo por que cada lançamento caiu onde caiu.
 
 ## 3. Regras de negócio
 
-- **RN-01 — Classificação só por regra.** Todo lançamento classificado aponta
+- **RN-FIN-01 — Classificação só por regra.** Todo lançamento classificado aponta
   para a regra que o classificou.
-- **RN-02 — Sem regra, fica à vista.** Lançamento que não casa com nenhuma
+- **RN-FIN-02 — Sem regra, fica à vista.** Lançamento que não casa com nenhuma
   regra aparece como **não classificado**, em lista própria.
-- **RN-03 — Primeira regra vence.** Se duas regras casam com o mesmo
+- **RN-FIN-03 — Primeira regra vence.** Se duas regras casam com o mesmo
   lançamento, vale a que vem antes na lista do dono.
-- **RN-04 — Mês só fecha completo.** Não é possível fechar um mês com
+- **RN-FIN-04 — Mês só fecha completo.** Não é possível fechar um mês com
   lançamento não classificado.
-- **RN-05 — Mês fechado não muda.** Reabrir exige motivo escrito; data e motivo
+- **RN-FIN-05 — Mês fechado não muda.** Reabrir exige motivo escrito; data e motivo
   ficam no histórico do mês.
 
 ---
@@ -87,11 +82,11 @@ entendendo por que cada lançamento caiu onde caiu.
 
 ## 5. Critérios de aceite
 
-- **CA-01 (RN-01, RN-03).** Dado um extrato importado, quando abro um lançamento
+- **CA-01 (RN-FIN-01, RN-FIN-03).** Dado um extrato importado, quando abro um lançamento
   classificado, então vejo qual regra o classificou.
-- **CA-02 (RN-02, RN-04).** Dado um mês com um lançamento sem regra, quando
+- **CA-02 (RN-FIN-02, RN-FIN-04).** Dado um mês com um lançamento sem regra, quando
   tento fechar, então o app recusa e mostra esse lançamento.
-- **CA-03 (RN-05).** Dado um mês fechado, quando peço para reabrir sem motivo,
+- **CA-03 (RN-FIN-05).** Dado um mês fechado, quando peço para reabrir sem motivo,
   então o app recusa; com motivo, reabre e registra data e texto.
 - **CA-04 (CB-01).** Dado um extrato já importado, quando importo de novo, então
   os totais do mês continuam iguais, centavo a centavo.

@@ -14,18 +14,16 @@
 
 <!-- COMO USAR ESTE ESQUELETO: ele replica a estrutura que funcionou em
      projetos reais. Mantenha as seções que servem, remova as que não servem
-     e registre a remoção no histórico. O que não pode faltar: histórico de
-     versões, regras numeradas, critérios de aceite e pontos abertos
-     explícitos. -->
+     e registre a remoção no HISTORICO.md. O que não pode faltar: corpo só
+     com o texto vigente, regras numeradas com prefixo, critérios de aceite
+     e pontos abertos explícitos. -->
 
 ---
 
-## Histórico de versões
-
-| Versão | Data | Mudança |
-| --- | --- | --- |
-| v0.1 | [DD/MM/AAAA] | Criação da spec. [EXEMPLO DE LINHA: rascunho para aprovação; nenhum código construído.] |
-| | | |
+> **Histórico:** o registro do que mudou mora no `HISTORICO.md`, arquivo
+> **não normativo**. Esta spec contém só o texto vigente: regra que muda
+> reescreve o corpo e apaga o texto substituído — nenhuma regra vive em
+> nota de versão ou no histórico.
 
 ---
 
@@ -65,12 +63,13 @@ bem-vindo.]
 
 ## 3. Regras de negócio
 
-<!-- Numere tudo: RN-[PREFIXO]NN. Regra numerada é regra que teste, decisão e
-     commit conseguem referenciar. Agrupe por domínio com prefixos próprios
-     (RN-CT, RN-UX…) se o projeto crescer. -->
+<!-- Numere tudo: RN-[PREFIXO]-NN, com o prefixo do módulo ou domínio
+     desde o primeiro dia (ex.: RN-PESO-01, RN-CT-02). Regra numerada é
+     regra que teste, decisão e commit conseguem referenciar — e código
+     sem prefixo colide assim que o projeto ganha um segundo módulo. -->
 
-- **RN-01 — [NOME DA REGRA].** [A regra em uma ou duas frases verificáveis.]
-- **RN-02 — [NOME DA REGRA].** [EXEMPLO DE REDAÇÃO: "Todo registro exibe a
+- **RN-[PREFIXO]-01 — [NOME DA REGRA].** [A regra em uma ou duas frases verificáveis.]
+- **RN-[PREFIXO]-02 — [NOME DA REGRA].** [EXEMPLO DE REDAÇÃO: "Todo registro exibe a
   data de criação; registro sem data é defeito de importação, não estado
   válido."]
 
@@ -93,7 +92,7 @@ bem-vindo.]
 <!-- Como o humano confere que ficou pronto, no uso real. Cada critério aponta
      para a regra ou o caso de borda que ele verifica. -->
 
-- **CA-01 (RN-01).** [Dado TAL SITUAÇÃO, quando FAÇO ISTO, então VEJO AQUILO.]
+- **CA-01 (RN-[PREFIXO]-01).** [Dado TAL SITUAÇÃO, quando FAÇO ISTO, então VEJO AQUILO.]
 
 ---
 
@@ -108,7 +107,8 @@ registre em `DECISIONS.md`.]
 ## 7. Pontos abertos — [A CONFIRMAR]
 
 <!-- Toda ambiguidade viva mora aqui, numerada, até ser decidida. Ponto
-     decidido sai da lista e a resolução entra no histórico de versões. -->
+     decidido sai da lista e a resolução entra no corpo da spec; a mudança
+     é registrada no HISTORICO.md. -->
 
 1. **[A CONFIRMAR]** [A PERGUNTA EM ABERTO] — [contexto mínimo para decidir].
 

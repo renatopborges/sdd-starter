@@ -1,0 +1,59 @@
+/* design-tokens.css — [NOME DO PROJETO]
+ *
+ * Tabela única e normativa dos valores visuais do projeto: cores,
+ * tipografia, espaçamentos. NÃO é o CSS do app: é documento em formato
+ * de máquina, o artefato que qualquer agente ou desenvolvedor consome
+ * para reproduzir o visual sem caçar valores dentro das specs.
+ *
+ * Precedência: a SPEC.md manda no comportamento; este arquivo e a
+ * referência visual (prints ou vídeo) mandam no visual. Divergência
+ * entre eles é defeito a reportar — e este arquivo entra na checagem
+ * de consistência periódica. Mudou um valor no app? Atualize aqui na
+ * mesma passada.
+ */
+
+:root {
+  /* Superfícies e texto — tema claro */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f4;
+  --text: #1c1917;
+  --text-muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #2563eb;
+  --on-accent: #ffffff;
+
+  /* Cor por módulo ou aba — um token por área, nos dois temas */
+  --mod-exemplo: #0f766e;
+  --on-mod-exemplo: #ffffff;
+
+  /* Tipografia */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --size-hero: 48px;
+  --size-title: 24px;
+  --size-body: 16px;
+  --size-caption: 12px;
+
+  /* Forma e espaçamento */
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+}
+
+[data-theme="dark"] {
+  /* Superfícies e texto — tema escuro */
+  --bg: #1c1917;
+  --surface: #292524;
+  --surface-muted: #201d1a;
+  --text: #f5f5f4;
+  --text-muted: #a8a29e;
+  --border: #44403c;
+  --accent: #60a5fa;
+  --on-accent: #0c0a09;
+
+  --mod-exemplo: #2dd4bf;
+  --on-mod-exemplo: #04211c;
+}

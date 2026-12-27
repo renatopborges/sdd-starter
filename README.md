@@ -55,10 +55,12 @@ O kit tem três camadas:
 | `AGENTS.md` | Guia único para qualquer agente de IA que trabalhe no projeto (padrão aberto lido nativamente por Codex, Antigravity, Cursor, Windsurf, Copilot no VS Code/CLI, Jules, Cline, Kiro e Zed). |
 | `CLAUDE.md` / `GEMINI.md` / `.github/copilot-instructions.md` | Ponteiros finos: importam ou mandam ler o `AGENTS.md` antes de qualquer coisa, cobrindo Claude Code, Gemini CLI e o Copilot em IDEs corporativas (Visual Studio, JetBrains) e na web. |
 | `CONSTITUTION.md` | As leis inegociáveis do projeto. Muda raramente, e só por decisão expressa. |
-| `SPEC.md` | A especificação viva: objetivo, regras, casos de borda, critérios de aceite, formato, pontos abertos, estado atual. |
+| `SPEC.md` | A especificação viva: objetivo, regras, casos de borda, critérios de aceite, formato, pontos abertos, estado atual. Só o texto vigente: o histórico mora no `HISTORICO.md`. |
+| `HISTORICO.md` | Registro não normativo do que mudou em cada versão. Nenhuma regra mora aqui. |
+| `design-tokens.css` | Tabela única e normativa dos valores visuais (cores, tipografia, espaçamentos) nos temas claro e escuro, em formato que qualquer agente consome direto. |
 | `DECISIONS.md` | Registro ADR enxuto: data, decisão, por quê, estado. |
 | `BACKLOG.md` | Pendências conhecidas, cada uma com origem, critério de validação e situação; as concluídas ficam com a data e o pull request. |
-| `.gitignore` | O que nunca vai para o Git: chaves, configuração local e dados reais. |
+| `.gitignore` | O que nunca vai para o Git: chaves, configuração local, dados reais, backups e exportações. |
 | `LICENSE` | Licença MIT deste kit. |
 | `exemplo/` | Os documentos preenchidos de um projeto fictício (ContaCerta), só para mostrar a forma. |
 

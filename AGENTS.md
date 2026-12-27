@@ -9,7 +9,8 @@
 > **Ordem obrigatória de leitura antes de qualquer mudança:**
 > 1. Este arquivo (`AGENTS.md`)
 > 2. `CONSTITUTION.md` (os princípios inegociáveis do projeto)
-> 3. `SPEC.md` (especificação viva e completa; comece pelo histórico de versões)
+> 3. `SPEC.md` (especificação viva: só o texto vigente; o `HISTORICO.md` é
+> registro não normativo e não é leitura obrigatória)
 > 4. `DECISIONS.md` (decisões já tomadas e escolhas já descartadas)
 > 5. `BACKLOG.md` (pendências conhecidas, com critério de validação e situação)
 > 6. `specs/<funcionalidade>/` (plano e tarefas), se a funcionalidade em curso
@@ -60,7 +61,8 @@
   ter verificado. Em divergência entre auditoria automática e o uso real,
   [DEFINA O ÁRBITRO: ex. o veredito do humano no aparelho prevalece].
 - **Decisão do humano vira registro escrito na mesma passada:** comportamento
-  muda → `SPEC.md` atualizada com bump de versão e entrada no histórico;
+  muda → `SPEC.md` atualizada com bump de versão, o corpo reescrito para
+  o vigente e a mudança registrada no `HISTORICO.md`;
   decisão estrutural → `DECISIONS.md`; pendência nova → `BACKLOG.md`,
   com origem, "validado quando" e situação. Spec defasada é defeito.
 - **Entrega por pull request:** toda mudança entra na versão principal
@@ -100,7 +102,8 @@ Antes de considerar qualquer mudança pronta, **qualquer agente** deve:
 1. **Suíte verde:** rodar `[COMANDO]` e garantir que tudo passa **antes** de
    publicar. Regra ou correção nova ganha caso de teste novo.
 2. **Documentação sincronizada na mesma entrega:** `SPEC.md` atualizada
-   (bump + histórico) se o comportamento mudou; `DECISIONS.md` se houve
+   (bump + corpo no vigente + registro no `HISTORICO.md`) se o
+   comportamento mudou; `DECISIONS.md` se houve
    decisão; `BACKLOG.md` se surgiu ou fechou pendência.
 3. **Pendência vinculada à entrega:** ao encerrar um item do `BACKLOG.md`,
    mova-o para "Concluídas" com a data e o `PR #n`, no mesmo pull request
